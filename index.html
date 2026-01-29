@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDI - Mobility & Social Platform</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f9f9f9; color: #222; }
+    header { background: #1877F2; color: #fff; padding: 2rem 1rem 1rem 1rem; text-align: center; }
+    h1 { margin: 0; font-size: 2.5rem; }
+    nav { margin-top: 1rem; }
+    nav a { color: #fff; margin: 0 1rem; text-decoration: none; font-weight: bold; }
+    section { max-width: 800px; margin: 2rem auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px #0001; padding: 2rem; opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1); }
+    h2 { color: #1877F2; }
+    .features { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
+    .feature { flex: 1 1 220px; background: #e3f0ff; border-radius: 8px; padding: 1rem; opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(.4,0,.2,1), transform 0.7s cubic-bezier(.4,0,.2,1); }
+    footer { text-align: center; color: #888; margin: 2rem 0 1rem 0; }
+    @media (max-width: 600px) { section { padding: 1rem; } .features { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MEDI</h1>
+    <p>Mobility & Social Platform</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      MEDI is an innovative digital platform that combines ride-hailing services with a vibrant social community. Our mission is to make urban mobility easier, safer, and more interactive, while connecting people through content and technology.
+    </p>
+    <p>
+      Founded in 2026 by Antho (sole proprietor), MEDI enables users to book rides, pay securely via mobile money (powered by pawaPay), and interact with drivers and other users through video, voice, and chat. We are committed to transparency, security, and a seamless user experience.
+    </p>
+  </section>
+  <section id="features">
+    <h2>Key Features</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Ride Booking</h3>
+        <p>Book rides with professional drivers, track your trip in real time, and pay digitally.</p>
+      </div>
+      <div class="feature">
+        <h3>Digital Wallet</h3>
+        <p>Top up your wallet and pay for rides securely using mobile money (powered by pawaPay).</p>
+      </div>
+      <div class="feature">
+        <h3>Social Community</h3>
+        <p>Share videos, comment (text or voice), and connect with other users in-app.</p>
+      </div>
+      <div class="feature">
+        <h3>Driver Transparency</h3>
+        <p>Drivers see their earnings, commissions, and can withdraw via mobile money.</p>
+      </div>
+      <div class="feature">
+        <h3>Modern Experience</h3>
+        <p>Personalized themes, notifications, and a user-friendly interface for all.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:lukambaelie10@gmail.com">lukambaelie10@gmail.com</a></p>
+  </section>
+  <footer>
+    &copy; 2026 MEDI. All rights reserved.
+  </footer>
+
+  <script>
+    // Fade-in animation on scroll for sections and features
+    function animateOnScroll(selector, stagger = 120) {
+      const elements = Array.from(document.querySelectorAll(selector));
+      function updateElements() {
+        let delay = 0;
+        elements.forEach((el, i) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 60 && rect.bottom > 60) {
+            setTimeout(() => {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
+            }, delay);
+            delay += stagger;
+          } else {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+          }
+        });
+      }
+      window.addEventListener('scroll', updateElements);
+      window.addEventListener('resize', updateElements);
+      updateElements();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      animateOnScroll('section', 180);
+      animateOnScroll('.feature', 120);
+    });
+    // Smooth scroll for navigation
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Feature card animation on hover
+    document.querySelectorAll('.feature').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'scale(1.05)';
+        card.style.boxShadow = '0 4px 16px #1877F233';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'scale(1)';
+        card.style.boxShadow = '0 2px 8px #0001';
+      });
+    });
+
+    // Copy email to clipboard with notification
+    const emailLink = document.querySelector('a[href^="mailto:"]');
+    if (emailLink) {
+      emailLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const email = this.textContent;
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Email copied to clipboard!');
+        });
+      });
+    }
+
+    // Toast notification function
+    function showToast(message) {
+      let toast = document.createElement('div');
+      toast.textContent = message;
+      toast.style.position = 'fixed';
+      toast.style.bottom = '32px';
+      toast.style.left = '50%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.style.background = '#1877F2';
+      toast.style.color = '#fff';
+      toast.style.padding = '12px 24px';
+      toast.style.borderRadius = '8px';
+      toast.style.fontSize = '1rem';
+      toast.style.boxShadow = '0 2px 8px #0002';
+      toast.style.zIndex = '9999';
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => document.body.removeChild(toast), 500);
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
